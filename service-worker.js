@@ -1,4 +1,6 @@
 const CACHE_NAME = "mark6-gen-v1.1.3";
+// Other apps share this origin. Clean up only caches that this app created.
+const OWN_CACHE = /^mark6-gen-v\d+(\.\d+)*$/;
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -21,7 +23,7 @@ self.addEventListener("activate", (event) => {
       .then((cacheNames) =>
         Promise.all(
           cacheNames
-            .filter((cacheName) => cacheName !== CACHE_NAME)
+            .filter((cacheName) => OWN_CACHE.test(cacheName) && cacheName !== CACHE_NAME)
             .map((cacheName) => caches.delete(cacheName))
         )
       )
